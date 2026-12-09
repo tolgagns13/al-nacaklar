@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Forum İstanbul AVM — Alışveriş Takip Listesi</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --ink: #1f1b18;
+      --muted: #6f665e;
+      --border: #e9e0d5;
+      --gold: #b8892d;
+      --gold-soft: #f7efe0;
+      --burgundy: #7a2330;
+      --green: #1f6f4a;
+      --green-soft: #e7f4ed;
+      --shadow: 0 2px 10px rgba(31, 27, 24, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .reset-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-val.gold { color: var(--gold); }
+    .stat-val.green { color: var(--green); }
+
+    .progress-bar-bg {
+      height: 7px;
+      background: #e6ddd2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 9px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    main {
+      max-width: 620px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .store-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+
+    .store-card.store-done {
+      border-color: #b7dec9;
+      background: #fcfefd;
+    }
+
+    .store-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fdfbf7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .store-card.store-done .store-header {
+      background: var(--green-soft);
+      border-bottom-color: #cde8d9;
+    }
+
+    .store-title-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .step-badge {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .store-card.store-done .step-badge {
+      background: var(--green);
+    }
+
+    .store-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .store-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .store-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .store-subtotal {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .store-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .store-card.store-done .store-status {
+      color: var(--green);
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f2ebe2;
+      transition: background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row.checked {
+      background: #f9f7f4;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .check-hit {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+    }
+
+    .check-hit input {
+      position: absolute;
+      opacity: 0;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid #b9afa4;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .check-hit input:checked + .check-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .check-hit input:checked + .check-box::after {
+      content: "✓";
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      word-break: break-word;
+    }
+
+    .item-row.checked .item-name,
+    .item-row.checked .item-note,
+    .item-row.checked .item-price {
+      text-decoration: line-through;
+      color: #9c938a;
+    }
+
+    .item-price {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--burgundy);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7c5812;
+    }
+
+    .tag.fragile {
+      background: #fdeceb;
+      color: #9f2923;
+    }
+
+    .tag.pack {
+      background: #eef2f7;
+      color: #384e69;
+    }
+
+    .item-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1f4f82;
+      background: #eef5fc;
+      border: 1px solid #d2e3f5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    details.bplan {
+      margin-top: 8px;
+      background: #faf6ef;
+      border: 1px dashed #d8cbb8;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    details.bplan summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #6b5224;
+      list-style: none;
+    }
+
+    details.bplan summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.bplan .bplan-body {
+      margin-top: 6px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    details.bplan a {
+      color: #1f4f82;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .packing-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      font-size: 12.5px;
+    }
+
+    .packing-box h2 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .packing-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .packing-box li {
+      margin-bottom: 5px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="wrap">
+      <div class="title-row">
+        <div>
+          <h1>Forum İstanbul AVM Alışveriş Rotası</h1>
+          <div class="sub">21 Günlük Advent Calendar (V2 Altın Karma — 14 Durak)</div>
+        </div>
+        <button class="reset-btn" id="resetBtn" type="button">Sıfırla</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">İlerleme</span>
+          <span class="stat-val green" id="countStat">0 / 25</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Alınan Tutar</span>
+          <span class="stat-val gold" id="spentStat">0,00 TL</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Kalan (+ Baskı)</span>
+          <span class="stat-val" id="remainStat">7.989,95 TL</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button">Tümü</button>
+        <button class="filter-btn" data-filter="todo" type="button">Kalanlar</button>
+        <button class="filter-btn" data-filter="done" type="button">Alınanlar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="storeContainer"></main>
+
+  <main>
+    <section class="packing-box">
+      <h2>Evde Paketleme &amp; Kasa Hızlı Notları</h2>
+      <ul>
+        <li><strong>Mağaza Fiyatı Tamponu:</strong> Penti göz bandı kasada 399,99 TL (+100 TL), D&amp;R Satranç 90,00 TL (+19,89 TL) olabilir; tamponlu toplam <strong>8.109,84 TL</strong> (+ Magic Pictures baskı).</li>
+        <li><strong>15 Küçük Kese (Flying Tiger 15×22 cm):</strong> 6 DIY kutu + Karaca Lokumluk (pelürlü) + 127g Çikolata + 5'li Kahve + IDEALISK Süzgeç (çapraz) + Yün Çorap + Scrunchie + Göz Bandı + So Chic Küpe + Satranç &amp; Ayraç.</li>
+        <li><strong>6 Büyük Poşet (IKEA 30×38 cm):</strong> Borosilikat 2'li Bardak (pelürlü) + Arifoğlu Kış Çayı 155g + 2'li Yastık Kılıfı + Altın 13×18 Çerçeve (pelürlü) + 2027 Ajanda &amp; Kalem + 2 Ocak Doğum Günü Hediyesi.</li>
+        <li><strong>Hassas Cilt Kuralı:</strong> Tüm ürünler kokusuzdur; çikolatayı en sona bırak, kırılacakları IKEA poşetlerinde ayrı taşı.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const STORES = [
+      {
+        id: "magic-start",
+        step: 1,
+        name: "Magic Pictures (Tur Başı Sipariş)",
+        location: "Forum İstanbul İçi — No: 5/5 (Tur başında ver, sonda teslim al)",
+        items: [
+          {
+            id: "magic-order",
+            name: "5 Polaroid Fotoğraf + 2 QR Kartı (Spotify + Sesli Mektup) Baskıya Ver",
+            price: 0,
+            priceText: "Mağazada fiyat alınacak",
+            tags: ["Gün 2 & 6 & 9 (DIY)", "Baskı"],
+            note: "Teklif öncesi mevcut çift fotoğraflarını ver; turun sonunda almaya geleceğini söyle.",
+            url: "https://www.magicpictures.biz/iletisim.php",
+            bplan: "MediaMarkt: Epson Semigloss A4 20 Yaprak (169,00 TL, evde inkjet varsa) — https://www.mediamarkt.com.tr/tr/product/_epson-c13s041332-prem%C4%B1um-sem%C4%B1gloss-photo-paper-a4-20syf-251g-1017898.html veya D&R Instax Mini 20'li Film (1.159,00 TL) — https://www.dr.com.tr/Elektronik/Fujifilm-Instax-Mini-20li-Film/Fotograf-Makineleri-Ve-Aksesuarlari/Fuji-Filmler/urunuz/0000000663852"
+          }
+        ]
+      },
+      {
+        id: "carrefoursa",
+        step: 2,
+        name: "CarrefourSA",
+        location: "Market Katı (-1)",
+        items: [
+          {
+            id: "coffee-drip",
+            name: "Kahvegibikahve Pratik Filtre Kahve Tekli Paket 9.5 g (5 ADET AL)",
+            price: 175.00,
+            tags: ["7. Gün (19 Ara)", "Gurme"],
+            note: "Adet başı 35,00 TL × 5 adet = 175,00 TL.",
+            url: "https://www.carrefoursa.com/kahvegibikahve-pratik-filtre-kahve-tekli-paket-9-5-g-p-30346121",
+            bplan: "Kahve Dünyası Filtre Kahve Kilitli 250 gr (325,00 TL) — https://www.kahvedunyasi.com/filtre-kahve-kilitli-250-gr"
+          }
+        ]
+      },
+      {
+        id: "english-home",
+        step: 3,
+        name: "English Home",
+        location: "Zemin Kat (GF Blok -135)",
+        items: [
+          {
+            id: "pillowcase",
+            name: "Luxe Pamuk Saten 2'li Yastık Kılıfı 50×70 cm — Gold (%100 Pamuk Saten)",
+            price: 649.99,
+            tags: ["16. Gün (28 Ara)", "Büyük Poşet", "Hassas Cilt"],
+            note: "%100 pamuk saten; cilde temas eden en nazik yüzey.",
+            url: "https://www.englishhome.com/luxe-pamuk-saten-2li-yastik-kilifi-50x70-cm-gold-33945",
+            bplan: "IKEA NATTJASMIN Beyaz 50×60 cm Yastık Kılıfı (279,00 TL) — https://www.ikea.com.tr/urun/nattjasmin-beyaz-50x60-cm-yastik-kilifi-20343728 veya IKEA DVALA 2'li %100 Pamuk (229,00 TL) — https://www.ikea.com.tr/urun/dvala-beyaz-50x60-cm-2li-yastik-kiliflari-10357301"
+          }
+        ]
+      },
+      {
+        id: "karaca",
+        step: 4,
+        name: "Karaca",
+        location: "Zemin Kat",
+        items: [
+          {
+            id: "borosilicate",
+            name: "Karaca Çift Cidarlı Borosilikat 2'li Bardak Seti 300 ml",
+            price: 249.99,
+            tags: ["4. Gün (16 Ara)", "Kırılacak", "Büyük Poşet"],
+            note: "İki kişilik bardak seti; Flying Tiger pelür kağıdıyla tek tek sarılacak.",
+            url: "https://www.karaca.com/urun/cift-cidarli-borosilikat-2li-bardak-seti-300-ml",
+            bplan: "IKEA FÄRGKLAR Cilalı Bej 37 cl Kupa (2 adet × 159,00 = 318,00 TL) — https://www.ikea.com.tr/urun/fargklar-cilali-bej-37-cl-kupa-60479437 veya Tchibo 2 Çift Cidarlı Espresso (999,90 TL) — https://www.tchibo.com.tr/products/2-cift-cidarli-espresso-bardagi-p164222"
+          },
+          {
+            id: "ring-dish",
+            name: "Karaca Daisy Lokumluk 9 cm (Nişan Yüzüğü Tabağı — Düz Krem Seramik)",
+            price: 249.99,
+            tags: ["3. Gün (15 Ara)", "Kırılacak"],
+            note: "Figürsüz, kokusuz krem seramik; gece yüzüğünü bırakacağı başucu tabağı.",
+            url: "https://www.karaca.com/urun/karaca-daisy-lokumluk-9-cm",
+            bplan: "IKEA 365+ Beyaz 9 cm 2'li Porselen Kase (149,00 TL) — https://www.ikea.com.tr/urun/ikea-365-beyaz-9-cm-2-adet-porselen-kase-seti-80282996 veya 13 cm Tek Kase (99,00 TL) — https://www.ikea.com.tr/urun/ikea-365-beyaz-13-cm-porselen-kase-50258950"
+          }
+        ]
+      },
+      {
+        id: "arifoglu",
+        step: 5,
+        name: "Arifoğlu",
+        location: "Zemin / Çarşı Katı",
+        items: [
+          {
+            id: "winter-tea",
+            name: "Arifoğlu Kış Çayı (Bronshe) 155g",
+            price: 360.00,
+            tags: ["11. Gün (23 Ara)", "Büyük Poşet"],
+            note: "Dökme doğal bitki karışımı (13. günde IKEA süzgeciyle eşleşecek).",
+            url: "https://www.arifoglu.com/kis-cayi-bronshe-155g",
+            bplan: "Arifoğlu Kış Çayı Süzen Poşet 40'lı (229,00 TL) — https://www.arifoglu.com/kis-cayi-suzen-poset-40li"
+          }
+        ]
+      },
+      {
+        id: "penti",
+        step: 6,
+        name: "Penti",
+        location: "Giyim Koridoru",
+        items: [
+          {
+            id: "sleep-mask",
+            name: "Bordo Countryside Uyku Gözlüğü (PNWNP9UD26SK-BR23 — %100 Pamuk)",
+            price: 299.99,
+            tags: ["12. Gün (24 Ara)", "Hassas Cilt"],
+            note: "Online: 299,99 TL (mağaza liste fiyatı 399,99 TL olabilir).",
+            url: "https://www.penti.com/products/bordo-countryside-uyku-gozlugu-pnwnp9ud26sk-br23",
+            bplan: "Penti Bej Dreaming Uyku Gözlüğü (299,99 TL) — https://www.penti.com/tr/bej-dreaming-uyku-gozlugu-pn29m1ei25sk-bg28 veya Flying Tiger Çantalı Bej Uyku Gözlüğü (330,00 TL) — https://www.flyingtiger.com.tr/products/cantali-bej-uyku-gozlugu"
+          }
+        ]
+      },
+      {
+        id: "oysho",
+        step: 7,
+        name: "Oysho",
+        location: "Giyim Koridoru",
+        items: [
+          {
+            id: "scrunchie",
+            name: "2'li %100 Pamuklu Scrunchie Toka Paketi (p35866145670)",
+            price: 590.00,
+            tags: ["8. Gün (20 Ara)", "Hassas Cilt"],
+            note: "%100 Pamuk; etikette bileşimi kontrol et.",
+            url: "https://www.oysho.com/tr/2-li-100-pamuklu-scrunchie-toka-paketi-p35866145670",
+            bplan: "Zara İpek Saç Tokası 2'li Set Siyah (%100 Saf Dut İpeği — 1.490,00 TL) — https://www.zara.com/tr/tr/ipek-sac-tokasi-2-li-set-p47597744.html veya Oysho Maxi Çizgili %100 Pamuklu Scrunchie (590,00 TL) — https://www.oysho.com/tr/maxi-cizgili-100-pamuklu-scrunchie-toka-p35850146600"
+          }
+        ]
+      },
+      {
+        id: "marks-spencer",
+        step: 8,
+        name: "Marks & Spencer",
+        location: "Zemin / Giyim Koridoru",
+        items: [
+          {
+            id: "wool-socks",
+            name: "Kadın Krem Nakış Detaylı Yün Karışımlı Soket Çorap (%40 Kuzu Yünü)",
+            price: 699.95,
+            tags: ["5. Gün (17 Ara)", "Hassas Cilt"],
+            note: "Kod: 10000001959691 — %40 Kuzu Yünü, sıfır akrilik.",
+            url: "https://www.marksandspencer.com.tr/kadin-krem-nakis-detayli-yun-karisimli-soket-corap-10000001959691/",
+            bplan: "Zara Yün ve Kaşmir Çorap Açık Bej (%80 Yün, %14 Kaşmir — 750,00 TL) — https://www.zara.com/tr/tr/yUN-ve-kasmir-corap-p02209614.html veya Oysho 3'lü Krem Pamuklu Çorap (590,00 TL) — https://www.oysho.com/tr/3-l%C3%BC-y%C3%BCksek-kesim-pamuklu-spor-babet-%C3%A7orap-l134500490765"
+          }
+        ]
+      },
+      {
+        id: "so-chic",
+        step: 9,
+        name: "So Chic",
+        location: "Takı / Aksesuar Koridoru",
+        items: [
+          {
+            id: "earrings",
+            name: "Damla Kesim 6 Mm 18 Ayar Sarı Altın Kaplama Tektaş Gümüş Küpe (5016200144)",
+            price: 1390.00,
+            tags: ["18. Gün (30 Ara)", "Takı — 925 Gümüş"],
+            note: "Hediye kutusu + garanti belgesini iste. Oval sarı altın nişan yüzüğüyle uyumlu.",
+            url: "https://www.sochic.com/damla-kesim-6-mm-18-ayar-sari-altin-kaplama-tektas-gumus-kupe-5016200144",
+            bplan: "So Chic Yıldız Figürlü 18K Sarı Altın Kaplama Gümüş Küpe (1.590,00 TL) — https://www.sochic.com/yildiz-figurlu-18-ayar-sari-altin-kaplama-gumus-kupe-5016140144 veya Minimal Top Küpe (2.790,00 TL) — https://www.sochic.com/minimal-18-ayar-sari-altin-kaplama-gumus-top-kupe-5130994499"
+          }
+        ]
+      },
+      {
+        id: "flying-tiger",
+        step: 10,
+        name: "Flying Tiger Copenhagen",
+        location: "1. Kat",
+        items: [
+          {
+            id: "ft-bags",
+            name: "Yılbaşı Temalı Numaralı 24'lü Hediye Paketi Seti (15×22 cm kese + 1–24 sticker)",
+            price: 280.00,
+            tags: ["Paketleme"],
+            note: "15 küçük üründe keseleri kullan; kalan 1–24 stickerları IKEA büyük poşetlere yapıştır.",
+            url: "https://www.flyingtiger.com.tr/products/yilbasi-temali-numarali-24lu-hediye-paketi-seti",
+            bplan: "IKEA VINTERFINT 30×38 cm Poşet (15×29,99 = 449,85 TL) + VINTERFINT 50 Adet Etiket (79,99 TL) — https://www.ikea.com.tr/urun/vinterfint-kirmizi-beyaz-50-adet-etiket-70640108"
+          },
+          {
+            id: "ft-tissue",
+            name: "8'li Kırmızı Pelür Kağıt 70×50 cm (Düz, Kalpsiz)",
+            price: 90.00,
+            tags: ["Paketleme", "Kırılacak Koruması"],
+            note: "Borosilikat bardaklar, yüzük tabağı ve çerçeveyi sarmak için.",
+            url: "https://www.flyingtiger.com.tr/products/8li-kirmizi-pelur-kagit-70x50-cm",
+            bplan: "IKEA VINTERFINT 3×0.7 m Kağıt (kampanya 59,99 / liste 99,00 TL) — https://www.ikea.com.tr/urun/vinterfint-kirmizi-yesil-3x07-m210-m2-hediye-paketi-kagidi-30603023 veya Flying Tiger 12'li Pelür (155,00 TL) — https://www.flyingtiger.com.tr/products/12li-pelur-kagidi-seti-50-cm-x-70-cm"
+          },
+          {
+            id: "ft-clips",
+            name: "24 Parça Ahşap Mini Mandal Seti",
+            price: 130.00,
+            tags: ["Paketleme"],
+            note: "Kese ağızlarını ve not kartlarını tutturmak için.",
+            url: "https://www.flyingtiger.com.tr/products/24-parca-ahsap-mini-mandal-seti",
+            bplan: "IKEA SLIBB Yeşil Mandal Seti 8'li (3 paket × 54,99 = 164,97 TL) — https://www.ikea.com.tr/urun/slibb-yesil-mandal-seti-90567748"
+          },
+          {
+            id: "ft-jute",
+            name: "Jüt İp 35 m (Doğal Kokusuz)",
+            price: 90.00,
+            tags: ["Paketleme"],
+            note: "Paket bağlama ve mandallı sunum için.",
+            url: "https://www.flyingtiger.com.tr/products/jut-ip-35-m",
+            bplan: "Flying Tiger Kırmızı Saten Kurdele 2 cm × 15 m (90,00 TL) — https://www.flyingtiger.com.tr/products/kirmizi-saten-kurdele-2-cm-x-15-m"
+          },
+          {
+            id: "ft-bookmarks",
+            name: "6'lı Metalik Ayraç Seti (Mağazada Fiziksel Stok Kontrolü)",
+            price: 180.00,
+            tags: ["15. Gün (27 Ara)", "Okuma"],
+            note: "Online stok tükendi göründüğü için rafta yoksa direkt Karaca/Flying Tiger B Planına geç.",
+            url: "https://www.karaca.com/urun/flying-tiger-copenhagen-6-li-metalik-ayrac-seti-7205262",
+            bplan: "Karaca (stokta): Flying Tiger 4'lü Mıknatıslı Kitap Ayracı (90,00 TL) — https://www.karaca.com/urun/flying-tiger-copenhagen-4-lu-miknatisli-kitap-ayraci-seti-90 veya D&R Anchor Metal Ayraç — https://www.dr.com.tr/kitap/anchor-nautical-theme-brushed-metal-kitap-ayraci-14088na/hediyelik-esya/kirtasiye-ofis/urun-kodu=0000000677400"
+          }
+        ]
+      },
+      {
+        id: "dr",
+        step: 11,
+        name: "D&R",
+        location: "Kitap & Kırtasiye",
+        items: [
+          {
+            id: "dr-planner",
+            name: "Denden 2027 Yaldız Seri Günlük Spiralli Ajanda Mermer (0002247649001)",
+            price: 599.00,
+            tags: ["19. Gün (31 Ara — Kilit)", "Büyük Poşet"],
+            note: "Krem mermer zemin + altın yaldız detay; sarı altın tektaş paletiyle tam uyumlu.",
+            url: "https://www.dr.com.tr/Kirtasiye/Denden-2027-Yaldiz-Seri-Gunluk-Spiralli-Ajanda-Mermer/urunno=0002247649001",
+            bplan: "Denden 2027 Günlük Ajanda Sert Kapak Yapraklar (549,00 TL) — https://www.dr.com.tr/Kirtasiye/Denden-2027-Gunluk-Ajanda-Sert-Kapak-Yapraklar/Guncel-Urunler/Ajandalar/urunno=0002247648003"
+          },
+          {
+            id: "dr-pen",
+            name: "Uni-Ball Vision Elite 0.5 Siyah Roller Kalem (0000000116202)",
+            price: 159.00,
+            tags: ["19. Gün (31 Ara — Kilit)"],
+            note: "Mağaza ve online fiyatı sabit 159,00 TL; şık siyah/metalik gövde.",
+            url: "https://www.dr.com.tr/Kirtasiye/Uni-Ball-Vision-Elite-05-Siyah-Roller-Kalem/Okul-Gerecleri/Kalemler/urunno=0000000116202",
+            bplan: "Scrikss 88 Krom Lüks Kutuda Dolma Kalem (960,00 TL) — https://www.dr.com.tr/kirtasiye/scrikss-88-krom-luks-kutuda-dolma-kalem/urunno=0000000296923"
+          },
+          {
+            id: "dr-book",
+            name: "Satranç — Stefan Zweig (İndigo Kitap — Modern Klasikler 21)",
+            price: 70.11,
+            tags: ["15. Gün (27 Ara)", "Okuma"],
+            note: "Online 70,11 TL (mağaza liste fiyatı 90,00 TL). Ayraç ile birlikte paketlenir.",
+            url: "https://www.dr.com.tr/Kitap/Satranc-Modern-Klasikler-21/Stefan-Zweig/Edebiyat/Roman/Dunya-Klasik/urunno=0001693076001",
+            bplan: "Henüz Vakit Varken Gülüm — Nâzım Hikmet (YKY — 90,86 TL) — https://www.dr.com.tr/Kitap/Henuz-Vakit-Varken-Gulum/Nazim-Hikmet/urunno=0000000268343"
+          },
+          {
+            id: "dr-canson",
+            name: "Canson Resim ve Çizim Blok 120 gr A5 40 Yaprak Üstten Spiralli (1557)",
+            price: 329.00,
+            tags: ["Paketleme", "21 Mikro-Not + Gizli Cümle"],
+            note: "Hafif dokulu 40 yaprak; 21 not kartı + gizli cümle ve aktivite kuponları için.",
+            url: "https://www.dr.com.tr/kirtasiye/canson-resim-ve-cizim-blok-120-gr-a5-40-yaprak-ustten-spiralli-1557/urun-kodu=0001954043001",
+            bplan: "Flying Tiger 12 Farklı Desenli Masaüstü Kart Seti (2 paket × 150,00 = 300,00 TL) — https://www.flyingtiger.com.tr/products/12-farkli-desenli-masaustu-kart-seti"
+          }
+        ]
+      },
+      {
+        id: "kahve-dunyasi",
+        step: 12,
+        name: "Kahve Dünyası (Son Gurme)",
+        location: "Çarşı / Kafe Alanı (Çikolata erimesin diye sona bırak)",
+        items: [
+          {
+            id: "kd-choco",
+            name: "Kahve Dünyası Spesiyal Çikolata Küçük Boy (127g)",
+            price: 340.00,
+            tags: ["17. Gün (29 Ara)", "Gurme"],
+            note: "Kompakt kutu; 15×22 cm keseye tam sığar. Son kullanım tarihinin Ocak 2027 sonrası olduğuna bak.",
+            url: "https://www.kahvedunyasi.com/spesiyal-cikolata-kucuk-boy-127g",
+            bplan: "Kahve Dünyası Antep Fıstıklı Draje 120g (235,00 TL) — https://www.kahvedunyasi.com/antep-fistikli-draje-sutlu-cikolatali-120g veya Roche Fıstıklı Bitter 250g (625,00 TL) — https://www.kahvedunyasi.com/roche-fistikli-bitter-cikolata-250g"
+          }
+        ]
+      },
+      {
+        id: "magic-pickup",
+        step: 13,
+        name: "Magic Pictures (Teslim Al)",
+        location: "Forum İstanbul İçi — No: 5/5",
+        items: [
+          {
+            id: "magic-collect",
+            name: "Hazırlanan 5 Polaroid Fotoğraf + 2 QR Kartını Kontrol Et & Öde",
+            price: 0,
+            priceText: "Mağazada ödenecek",
+            tags: ["Gün 2 & 6 & 9 (DIY)", "Teslim"],
+            note: "Telefon kamerasıyla Spotify ve Sesli Mektup QR kodlarını mağazada okutup test et!",
+            url: "https://www.magicpictures.biz/iletisim.php",
+            bplan: "Eksik/hata varsa AVM çıkışı Bayrampaşa Tuna Cad. fotoğrafçıları."
+          }
+        ]
+      },
+      {
+        id: "ikea",
+        step: 14,
+        name: "IKEA (Otopark Çıkışı Son Durak)",
+        location: "Zemin & 1. Kat — Tüm poşetlerle son durak",
+        items: [
+          {
+            id: "ikea-strainer",
+            name: "IDEALISK Paslanmaz Çelik 15 cm Çay Süzgeci (46956800)",
+            price: 69.99,
+            tags: ["13. Gün (25 Ara)", "Gurme"],
+            note: "15×22 cm keseye çapraz sığar; Arifoğlu Kış Çayı ile eşleşir.",
+            url: "https://www.ikea.com.tr/urun/idealisk-paslanmaz-celik-15-cm-cay-suzgeci-46956800",
+            bplan: "Karaca Gefu Çay Demleme Süzgeci (759,99 TL) veya çay poşete dönerse Afyon Lokum Atölyesi Narlı Fitil Lokum 250G (462,50 TL) — https://www.lokumatolyesi.com.tr/narli-fitil-lokum-antep-fistikli-findikli-bademli-250g"
+          },
+          {
+            id: "ikea-frame",
+            name: "SILVERHÖJDEN Altın Rengi 13×18 cm Çerçeve (40370400)",
+            price: 229.00,
+            tags: ["10. Gün (22 Ara)", "Kırılacak", "Büyük Poşet"],
+            note: "İnce altın çerçeve; teklif fotoğrafı / polaroidler için.",
+            url: "https://www.ikea.com.tr/urun/silverhojden-altin-rengi-13x18-cm-renkli-cerceve-40370400",
+            bplan: "D&R Instax Mini 12 Albüm Beyaz (599,00 TL sepette / 829,00 TL mağaza liste) — https://www.dr.com.tr/Hobi-Oyuncak/Instax-Mini-12-Album-Beyaz/Fotograf-Makinesi-Aksesuarlari/Instax-Aksesuarlari/urunno=0002078830001"
+          },
+          {
+            id: "ikea-bigbags",
+            name: "VINTERFINT Kahverengi 30×38 cm Hediye Poşeti (30632252 — 6 ADET AL)",
+            price: 179.94,
+            tags: ["Paketleme", "6 Büyük Kutu İçin"],
+            note: "Adet 29,99 TL × 6 = 179,94 TL (Yılbaşı/Advent reyonundan).",
+            url: "https://www.ikea.com.tr/urun/vinterfint-kahverengi-30x38-cm-hediye-poseti-30632252",
+            bplan: "D&R Gıpta B4 Emas Yılbaşı Çantası (6 adet × 69,90 = 419,40 TL) — https://www.dr.com.tr/kirtasiye/gipta-b4-emas-yilbasi-cantasi/urun-kod/0001939073002"
+          },
+          {
+            id: "ikea-stuk",
+            name: "STUK Beyaz-Siyah 34×51×28 cm Hurç / Ana Saklama Kutusu (40621535)",
+            price: 579.00,
+            tags: ["Paketleme", "48,55 L Ana Taşıyıcı"],
+            note: "28 cm derinliğiyle 6 büyük poşeti + 15 keseyi tek seferde içine alır.",
+            url: "https://www.ikea.com.tr/urun/stuk-beyaz-siyah-34x51-28-cm-hurc-40621535",
+            bplan: "2'li Sert Kapaklı TJENA Seti (628,00 TL): 32×35×32 cm (379,00 TL, https://www.ikea.com.tr/urun/tjena-siyah-beyaz-32x35x32-cm-kapakli-kutu-50601056) + 25×35×20 cm (249,00 TL, https://www.ikea.com.tr/urun/tjena-siyah-beyaz-25x35x20-cm-kapakli-kutu-70601055)"
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "forum_istanbul_advent_v2_checked";
+    let currentFilter = "all";
+    let checkedMap = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) checkedMap = JSON.parse(raw) || {};
+      } catch (e) {
+        checkedMap = {};
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+      } catch (e) {}
+    }
+
+    function formatTL(val) {
+      return val.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function linkifyBPlan(text) {
+      return escapeHtml(text).replace(
+        /(https?:\/\/[^\s)]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">Link ↗</a>'
+      );
+    }
+
+    function render() {
+      const container = document.getElementById("storeContainer");
+      container.innerHTML = "";
+
+      let totalItems = 0;
+      let doneItems = 0;
+      let totalPrice = 0;
+      let spentPrice = 0;
+      let visibleStores = 0;
+
+      STORES.forEach((store) => {
+        let storeSubtotal = 0;
+        let storeCheckedCount = 0;
+
+        store.items.forEach((item) => {
+          totalItems++;
+          totalPrice += item.price;
+          if (checkedMap[item.id]) {
+            doneItems++;
+            spentPrice += item.price;
+            storeCheckedCount++;
+          }
+          storeSubtotal += item.price;
+        });
+
+        const filteredItems = store.items.filter((item) => {
+          const isChecked = !!checkedMap[item.id];
+          if (currentFilter === "todo") return !isChecked;
+          if (currentFilter === "done") return isChecked;
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        visibleStores++;
+
+        const isStoreDone = storeCheckedCount === store.items.length;
+        const card = document.createElement("section");
+        card.className = "store-card" + (isStoreDone ? " store-done" : "");
+
+        const subtotalLabel = storeSubtotal > 0 ? formatTL(storeSubtotal) : "Mağazada";
+        const statusLabel = isStoreDone
+          ? "Tamamlandı ✓"
+          : `${storeCheckedCount} / ${store.items.length} alındı`;
+
+        card.innerHTML = `
+          <div class="store-header">
+            <div class="store-title-wrap">
+              <span class="step-badge">${store.step}</span>
+              <div>
+                <h2 class="store-name">${escapeHtml(store.name)}</h2>
+                <div class="store-meta">${escapeHtml(store.location)}</div>
+              </div>
+            </div>
+            <div class="store-right">
+              <div class="store-subtotal">${subtotalLabel}</div>
+              <div class="store-status">${statusLabel}</div>
+            </div>
+          </div>
+          <div class="items-list"></div>
+        `;
+
+        const listEl = card.querySelector(".items-list");
+
+        filteredItems.forEach((item) => {
+          const isChecked = !!checkedMap[item.id];
+          const row = document.createElement("div");
+          row.className = "item-row" + (isChecked ? " checked" : "");
+
+          const tagsHtml = (item.tags || [])
+            .map((t) => {
+              let cls = "tag";
+              if (t.includes("Kırılacak")) cls += " fragile";
+              else if (t.includes("Paketleme") || t.includes("Büyük Poşet") || t.includes("Taşıyıcı")) cls += " pack";
+              return `<span class="${cls}">${escapeHtml(t)}</span>`;
+            })
+            .join("");
+
+          const priceDisplay = item.price > 0 ? formatTL(item.price) : escapeHtml(item.priceText || "Mağazada");
+
+          row.innerHTML = `
+            <div class="item-main">
+              <label class="check-hit" aria-label="${escapeHtml(item.name)}">
+                <input type="checkbox" ${isChecked ? "checked" : ""} data-id="${escapeHtml(item.id)}" />
+                <span class="check-box"></span>
+              </label>
+              <div class="item-body">
+                <div class="item-top">
+                  <span class="item-name">${escapeHtml(item.name)}</span>
+                  <span class="item-price">${priceDisplay}</span>
+                </div>
+                <div class="tags">${tagsHtml}</div>
+                <div class="item-note">${escapeHtml(item.note)}</div>
+                <div class="item-actions">
+                  <a class="link-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Ürün Linki ↗</a>
+                </div>
+                <details class="bplan">
+                  <summary>B Planı (Stok Yoksa Gör ▾)</summary>
+                  <div class="bplan-body">${linkifyBPlan(item.bplan)}</div>
+                </details>
+              </div>
+            </div>
+          `;
+
+          const cb = row.querySelector('input[type="checkbox"]');
+          const titleEl = row.querySelector(".item-name");
+          titleEl.addEventListener("click", () => {
+            cb.checked = !cb.checked;
+            checkedMap[item.id] = cb.checked;
+            saveState();
+            render();
+          });
+          cb.addEventListener("change", () => {
+            checkedMap[item.id] = cb.checked;
+            saveState();
+            render();
+          });
+
+          listEl.appendChild(row);
+        });
+
+        container.appendChild(card);
+      });
+
+      if (visibleStores === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          currentFilter === "todo"
+            ? "Harika! Listedeki tüm ürünler alındı."
+            : "Henüz alınmış olarak işaretlenen ürün yok.";
+        container.appendChild(empty);
+      }
+
+      document.getElementById("countStat").textContent = `${doneItems} / ${totalItems}`;
+      document.getElementById("spentStat").textContent = formatTL(spentPrice);
+      document.getElementById("remainStat").textContent = formatTL(Math.max(0, totalPrice - spentPrice));
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        render();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("Tüm işaretlenen ürünleri sıfırlamak istiyor musun?")) {
+        checkedMap = {};
+        saveState();
+        render();
+      }
+    });
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
