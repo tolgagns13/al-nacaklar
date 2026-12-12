@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Forum İstanbul AVM — Alışveriş Takip Listesi</title>
+  <title>Forum İstanbul AVM — V4 Alışveriş Listesi</title>
   <style>
     :root {
       --bg: #faf7f2;
@@ -158,6 +158,23 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+
+    .already-card {
+      background: var(--green-soft);
+      border: 1px solid #b7dec9;
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    .already-card strong {
+      color: var(--green);
+    }
+
+    .already-card a {
+      color: #1f4f82;
+      font-weight: 600;
     }
 
     .store-card {
@@ -368,6 +385,11 @@
       color: #7c5812;
     }
 
+    .tag.new {
+      background: #e9e4f8;
+      color: #4f2f91;
+    }
+
     .tag.fragile {
       background: #fdeceb;
       color: #9f2923;
@@ -461,10 +483,6 @@
       margin-bottom: 5px;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -481,8 +499,8 @@
     <div class="wrap">
       <div class="title-row">
         <div>
-          <h1>Forum İstanbul AVM Alışveriş Rotası</h1>
-          <div class="sub">21 Günlük Advent Calendar (V2 Altın Karma — 14 Durak)</div>
+          <h1>Forum İstanbul AVM — V4 Alışveriş Rotası</h1>
+          <div class="sub">Mühendis İrem &amp; Yeni Evimiz (12 Açık Durak • Sıfır Karaca/English Home)</div>
         </div>
         <button class="reset-btn" id="resetBtn" type="button">Sıfırla</button>
       </div>
@@ -497,8 +515,8 @@
           <span class="stat-val gold" id="spentStat">0,00 TL</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Kalan (+ Baskı)</span>
-          <span class="stat-val" id="remainStat">7.989,95 TL</span>
+          <span class="stat-label">Kalan (+ Sıc. Çik.)</span>
+          <span class="stat-val" id="remainStat">8.929,59 TL</span>
         </div>
       </div>
 
@@ -514,16 +532,24 @@
     </div>
   </header>
 
+  <main>
+    <div class="already-card">
+      <strong>Zaten Alındı ✓ — 9. Gün (21 Aralık En Uzun Gece):</strong>
+      DIY Alçı Evler Seti (560,00 TL) —
+      <a href="https://www.karaca.com/urun/diy-alci-evler-seti" target="_blank" rel="noopener noreferrer">Ürün Linki ↗</a>.
+      *(Zaten elinde; bu turda tekrar alınmayacak.)*
+    </div>
+  </main>
+
   <main id="storeContainer"></main>
 
   <main>
     <section class="packing-box">
-      <h2>Evde Paketleme &amp; Kasa Hızlı Notları</h2>
+      <h2>V4 Paketleme &amp; Bütçe Notları</h2>
       <ul>
-        <li><strong>Mağaza Fiyatı Tamponu:</strong> Penti göz bandı kasada 399,99 TL (+100 TL), D&amp;R Satranç 90,00 TL (+19,89 TL) olabilir; tamponlu toplam <strong>8.109,84 TL</strong> (+ Magic Pictures baskı).</li>
-        <li><strong>15 Küçük Kese (Flying Tiger 15×22 cm):</strong> 6 DIY kutu + Karaca Lokumluk (pelürlü) + 127g Çikolata + 5'li Kahve + IDEALISK Süzgeç (çapraz) + Yün Çorap + Scrunchie + Göz Bandı + So Chic Küpe + Satranç &amp; Ayraç.</li>
-        <li><strong>6 Büyük Poşet (IKEA 30×38 cm):</strong> Borosilikat 2'li Bardak (pelürlü) + Arifoğlu Kış Çayı 155g + 2'li Yastık Kılıfı + Altın 13×18 Çerçeve (pelürlü) + 2027 Ajanda &amp; Kalem + 2 Ocak Doğum Günü Hediyesi.</li>
-        <li><strong>Hassas Cilt Kuralı:</strong> Tüm ürünler kokusuzdur; çikolatayı en sona bırak, kırılacakları IKEA poşetlerinde ayrı taşı.</li>
+        <li><strong>Bütçe Tamponu:</strong> Forum İstanbul'da ödenecek toplam <strong>8.929,59 TL</strong> (+ Sıcak Çikolata). Elindeki 560 TL'lik alçı ev setiyle <strong>9.489,59 TL</strong> (mağazada LEGO 869 TL / Penti 399,99 TL çıkarsa bile ~9.807 TL + Sıcak Çikolata ile ≤ 10.000 TL).</li>
+        <li><strong>15 Küçük Kese (Flying Tiger 15×22 cm):</strong> 4 DIY kutu (Gün 1, 6, 14, 20) + Gün 2 Mektup &amp; Deri Anahtarlık + Gün 3 VILJESTARK Cam Vazo (pelürlü) + Gün 5 Yün Çorap + Gün 7 Sıcak Çikolata + Gün 8 Decathlon Termos + Gün 12 Göz Bandı + Gün 13 IDEALISK Süzgeç (çapraz) + Gün 15 SAMVERKA Mumluk &amp; LED Tealight (pelürlü) + Gün 17 Çikolata + Gün 18 So Chic Küpe + Gün 19 Masa Takvimi, Kalem &amp; 5m Şerit Metre.</li>
+        <li><strong>6 Büyük Poşet (IKEA 30×38 cm):</strong> Gün 4 İki Adet FÄRGKLAR Bej Kupa (pelürlü) + Gün 9 DIY Alçı Evler Seti + Gün 10 Altın 13×18 Çerçeve (pelürlü) + Gün 11 Arifoğlu Kış Çayı 155g + Gün 16 LEGO Ayçiçeği Kutusu + Gün 21 Doğum Günü Hediyesi.</li>
       </ul>
     </section>
   </main>
@@ -531,86 +557,26 @@
   <script>
     const STORES = [
       {
-        id: "magic-start",
-        step: 1,
-        name: "Magic Pictures (Tur Başı Sipariş)",
-        location: "Forum İstanbul İçi — No: 5/5 (Tur başında ver, sonda teslim al)",
-        items: [
-          {
-            id: "magic-order",
-            name: "5 Polaroid Fotoğraf + 2 QR Kartı (Spotify + Sesli Mektup) Baskıya Ver",
-            price: 0,
-            priceText: "Mağazada fiyat alınacak",
-            tags: ["Gün 2 & 6 & 9 (DIY)", "Baskı"],
-            note: "Teklif öncesi mevcut çift fotoğraflarını ver; turun sonunda almaya geleceğini söyle.",
-            url: "https://www.magicpictures.biz/iletisim.php",
-            bplan: "MediaMarkt: Epson Semigloss A4 20 Yaprak (169,00 TL, evde inkjet varsa) — https://www.mediamarkt.com.tr/tr/product/_epson-c13s041332-prem%C4%B1um-sem%C4%B1gloss-photo-paper-a4-20syf-251g-1017898.html veya D&R Instax Mini 20'li Film (1.159,00 TL) — https://www.dr.com.tr/Elektronik/Fujifilm-Instax-Mini-20li-Film/Fotograf-Makineleri-Ve-Aksesuarlari/Fuji-Filmler/urunuz/0000000663852"
-          }
-        ]
-      },
-      {
         id: "carrefoursa",
-        step: 2,
+        step: 1,
         name: "CarrefourSA",
         location: "Market Katı (-1)",
         items: [
           {
-            id: "coffee-drip",
-            name: "Kahvegibikahve Pratik Filtre Kahve Tekli Paket 9.5 g (5 ADET AL)",
-            price: 175.00,
+            id: "hot-choco",
+            name: "Dr. Oetker Sıcak Çikolata 4'lü (100 gr) — veya Tekli 4–5 Paket",
+            price: 0,
+            priceText: "Fiyat sitede yok (Mağazada bak)",
             tags: ["7. Gün (19 Ara)", "Gurme"],
-            note: "Adet başı 35,00 TL × 5 adet = 175,00 TL.",
-            url: "https://www.carrefoursa.com/kahvegibikahve-pratik-filtre-kahve-tekli-paket-9-5-g-p-30346121",
-            bplan: "Kahve Dünyası Filtre Kahve Kilitli 250 gr (325,00 TL) — https://www.kahvedunyasi.com/filtre-kahve-kilitli-250-gr"
-          }
-        ]
-      },
-      {
-        id: "english-home",
-        step: 3,
-        name: "English Home",
-        location: "Zemin Kat (GF Blok -135)",
-        items: [
-          {
-            id: "pillowcase",
-            name: "Luxe Pamuk Saten 2'li Yastık Kılıfı 50×70 cm — Gold (%100 Pamuk Saten)",
-            price: 649.99,
-            tags: ["16. Gün (28 Ara)", "Büyük Poşet", "Hassas Cilt"],
-            note: "%100 pamuk saten; cilde temas eden en nazik yüzey.",
-            url: "https://www.englishhome.com/luxe-pamuk-saten-2li-yastik-kilifi-50x70-cm-gold-33945",
-            bplan: "IKEA NATTJASMIN Beyaz 50×60 cm Yastık Kılıfı (279,00 TL) — https://www.ikea.com.tr/urun/nattjasmin-beyaz-50x60-cm-yastik-kilifi-20343728 veya IKEA DVALA 2'li %100 Pamuk (229,00 TL) — https://www.ikea.com.tr/urun/dvala-beyaz-50x60-cm-2li-yastik-kiliflari-10357301"
-          }
-        ]
-      },
-      {
-        id: "karaca",
-        step: 4,
-        name: "Karaca",
-        location: "Zemin Kat",
-        items: [
-          {
-            id: "borosilicate",
-            name: "Karaca Çift Cidarlı Borosilikat 2'li Bardak Seti 300 ml",
-            price: 249.99,
-            tags: ["4. Gün (16 Ara)", "Kırılacak", "Büyük Poşet"],
-            note: "İki kişilik bardak seti; Flying Tiger pelür kağıdıyla tek tek sarılacak.",
-            url: "https://www.karaca.com/urun/cift-cidarli-borosilikat-2li-bardak-seti-300-ml",
-            bplan: "IKEA FÄRGKLAR Cilalı Bej 37 cl Kupa (2 adet × 159,00 = 318,00 TL) — https://www.ikea.com.tr/urun/fargklar-cilali-bej-37-cl-kupa-60479437 veya Tchibo 2 Çift Cidarlı Espresso (999,90 TL) — https://www.tchibo.com.tr/products/2-cift-cidarli-espresso-bardagi-p164222"
-          },
-          {
-            id: "ring-dish",
-            name: "Karaca Daisy Lokumluk 9 cm (Nişan Yüzüğü Tabağı — Düz Krem Seramik)",
-            price: 249.99,
-            tags: ["3. Gün (15 Ara)", "Kırılacak"],
-            note: "Figürsüz, kokusuz krem seramik; gece yüzüğünü bırakacağı başucu tabağı.",
-            url: "https://www.karaca.com/urun/karaca-daisy-lokumluk-9-cm",
-            bplan: "IKEA 365+ Beyaz 9 cm 2'li Porselen Kase (149,00 TL) — https://www.ikea.com.tr/urun/ikea-365-beyaz-9-cm-2-adet-porselen-kase-seti-80282996 veya 13 cm Tek Kase (99,00 TL) — https://www.ikea.com.tr/urun/ikea-365-beyaz-13-cm-porselen-kase-50258950"
+            note: "Sitede bölgesel konum nedeniyle TL fiyatı görünmüyor; reyondan sıcak çikolata seç.",
+            url: "https://www.carrefoursa.com/dr-oetker-sicak-cikolata-4lu-100-gr-p-30054774",
+            bplan: "CarrefourSA: Nestlé Sıcak Çikolata 18,5 g (4–5 adet) — https://www.carrefoursa.com/nestle-sicak-cikolata-18-5-g-p-30004740 veya Kahve Dünyası mağazasından Çokoliko 400g (290,00 TL) — https://www.kahvedunyasi.com/salep-ve-sicak-cikolata"
           }
         ]
       },
       {
         id: "arifoglu",
-        step: 5,
+        step: 2,
         name: "Arifoğlu",
         location: "Zemin / Çarşı Katı",
         items: [
@@ -619,7 +585,7 @@
             name: "Arifoğlu Kış Çayı (Bronshe) 155g",
             price: 360.00,
             tags: ["11. Gün (23 Ara)", "Büyük Poşet"],
-            note: "Dökme doğal bitki karışımı (13. günde IKEA süzgeciyle eşleşecek).",
+            note: "Doğal bitki karışımı (13. günde IKEA süzgeciyle eşleşecek).",
             url: "https://www.arifoglu.com/kis-cayi-bronshe-155g",
             bplan: "Arifoğlu Kış Çayı Süzen Poşet 40'lı (229,00 TL) — https://www.arifoglu.com/kis-cayi-suzen-poset-40li"
           }
@@ -627,7 +593,7 @@
       },
       {
         id: "penti",
-        step: 6,
+        step: 3,
         name: "Penti",
         location: "Giyim Koridoru",
         items: [
@@ -636,32 +602,15 @@
             name: "Bordo Countryside Uyku Gözlüğü (PNWNP9UD26SK-BR23 — %100 Pamuk)",
             price: 299.99,
             tags: ["12. Gün (24 Ara)", "Hassas Cilt"],
-            note: "Online: 299,99 TL (mağaza liste fiyatı 399,99 TL olabilir).",
+            note: "Online 299,99 TL (mağazada 399,99 TL olabilir).",
             url: "https://www.penti.com/products/bordo-countryside-uyku-gozlugu-pnwnp9ud26sk-br23",
             bplan: "Penti Bej Dreaming Uyku Gözlüğü (299,99 TL) — https://www.penti.com/tr/bej-dreaming-uyku-gozlugu-pn29m1ei25sk-bg28 veya Flying Tiger Çantalı Bej Uyku Gözlüğü (330,00 TL) — https://www.flyingtiger.com.tr/products/cantali-bej-uyku-gozlugu"
           }
         ]
       },
       {
-        id: "oysho",
-        step: 7,
-        name: "Oysho",
-        location: "Giyim Koridoru",
-        items: [
-          {
-            id: "scrunchie",
-            name: "2'li %100 Pamuklu Scrunchie Toka Paketi (p35866145670)",
-            price: 590.00,
-            tags: ["8. Gün (20 Ara)", "Hassas Cilt"],
-            note: "%100 Pamuk; etikette bileşimi kontrol et.",
-            url: "https://www.oysho.com/tr/2-li-100-pamuklu-scrunchie-toka-paketi-p35866145670",
-            bplan: "Zara İpek Saç Tokası 2'li Set Siyah (%100 Saf Dut İpeği — 1.490,00 TL) — https://www.zara.com/tr/tr/ipek-sac-tokasi-2-li-set-p47597744.html veya Oysho Maxi Çizgili %100 Pamuklu Scrunchie (590,00 TL) — https://www.oysho.com/tr/maxi-cizgili-100-pamuklu-scrunchie-toka-p35850146600"
-          }
-        ]
-      },
-      {
         id: "marks-spencer",
-        step: 8,
+        step: 4,
         name: "Marks & Spencer",
         location: "Zemin / Giyim Koridoru",
         items: [
@@ -677,8 +626,25 @@
         ]
       },
       {
+        id: "zara",
+        step: 5,
+        name: "Zara",
+        location: "Zemin & 1. Kat",
+        items: [
+          {
+            id: "leather-keychain",
+            name: "Deri Askılı Anahtarlık — Kahverengi (Ref: 3954/820/700 — %100 Hakiki Sığır Derisi)",
+            price: 1290.00,
+            tags: ["2. Gün (14 Ara)", "Yeni Ev Anahtarlığı"],
+            note: "'Günaydın nişanlım' mektubuyla beraber yeni evin ilk anahtarlığı!",
+            url: "https://www.zara.com/tr/tr/deri-askili-anahtarlik-p13954820.html",
+            bplan: "Zara Deri Kartlık İnek Derisi (1.590,00 TL) — https://www.zara.com/tr/tr/deri-kartlik-p16779710.html veya Mango Timsah Derisi Görünümlü Kartlık (549,99 TL) — https://shop.mango.com/tr/tr/p/kadin/kartlik/timsah-derisi-gorunumlu-deri-kartlik_37096364"
+          }
+        ]
+      },
+      {
         id: "so-chic",
-        step: 9,
+        step: 6,
         name: "So Chic",
         location: "Takı / Aksesuar Koridoru",
         items: [
@@ -694,17 +660,60 @@
         ]
       },
       {
+        id: "decathlon",
+        step: 7,
+        name: "Decathlon",
+        location: "Büyük Spor Mağazası",
+        items: [
+          {
+            id: "quechua-thermos",
+            name: "Quechua Outdoor Paslanmaz Çelik Termos Bardak — Bej — 0,35 L (900)",
+            price: 680.00,
+            tags: ["8. Gün (20 Ara)", "YENİ", "Mühendis / Ofis Konforu"],
+            note: "Bej rengi sıcak altın/krem palete tam uyuyor. Ofiste/yolda çay ve sıcak çikolatayı sıcak tutar.",
+            url: "https://www.decathlon.com.tr/p/outdoor-paslanmaz-celik-termos-bardak-bej-0-35-l-900/_/R-p-X8916959",
+            bplan: "IKEA UNDERSÖKA Termos Siyah 0,4 lt (849,00 TL) — https://www.ikea.com.tr/urun/undersoka-termos-siyah-04-lt-30497268"
+          }
+        ]
+      },
+      {
+        id: "koctas",
+        step: 8,
+        name: "Koçtaş",
+        location: "Yapı Market",
+        items: [
+          {
+            id: "koctas-tape",
+            name: "Koçtaş Basic Şerit Metre 5 M (1000784983)",
+            price: 99.99,
+            tags: ["19. Gün (31 Ara — Kilit)", "YENİ", "Yeni Ev Ölçümü"],
+            note: "Yeni evi gezerken mühendis İrem'in mobilya/duvar ölçeceği şerit metre! 15×22 keseye sığar.",
+            url: "https://www.koctas.com.tr/koctas-basic-serit-metre-5-m/p/1000784983",
+            bplan: "Koçtaş Basic Şerit Metre 3m (79,99 TL) — https://www.koctas.com.tr/koctas-basic-serit-metre-3m/p/1000784984"
+          }
+        ]
+      },
+      {
         id: "flying-tiger",
-        step: 10,
+        step: 9,
         name: "Flying Tiger Copenhagen",
         location: "1. Kat",
         items: [
+          {
+            id: "ft-led-tealight",
+            name: "4'lü Beyaz LED Tealight Mum (Kokusuz, CR2032 Pilli)",
+            price: 330.00,
+            tags: ["15. Gün (27 Ara)", "Kokusuz Işık"],
+            note: "Hassas cilt kuralı gereği gerçek mum yerine kokusuz LED! IKEA SAMVERKA mumlukla eşleşir. (Mağaza rafından al.)",
+            url: "https://www.flyingtiger.com.tr/",
+            bplan: "Flying Tiger Pembe LED Mum 10×7,5 cm (280,00 TL) veya LED Işıklı Büyük Boy Mum (410,00 TL)"
+          },
           {
             id: "ft-bags",
             name: "Yılbaşı Temalı Numaralı 24'lü Hediye Paketi Seti (15×22 cm kese + 1–24 sticker)",
             price: 280.00,
             tags: ["Paketleme"],
-            note: "15 küçük üründe keseleri kullan; kalan 1–24 stickerları IKEA büyük poşetlere yapıştır.",
+            note: "15 küçük üründe keseleri kullan; artan 1–24 stickerları IKEA büyük poşetlere yapıştır.",
             url: "https://www.flyingtiger.com.tr/products/yilbasi-temali-numarali-24lu-hediye-paketi-seti",
             bplan: "IKEA VINTERFINT 30×38 cm Poşet (15×29,99 = 449,85 TL) + VINTERFINT 50 Adet Etiket (79,99 TL) — https://www.ikea.com.tr/urun/vinterfint-kirmizi-beyaz-50-adet-etiket-70640108"
           },
@@ -713,7 +722,7 @@
             name: "8'li Kırmızı Pelür Kağıt 70×50 cm (Düz, Kalpsiz)",
             price: 90.00,
             tags: ["Paketleme", "Kırılacak Koruması"],
-            note: "Borosilikat bardaklar, yüzük tabağı ve çerçeveyi sarmak için.",
+            note: "Vazo, kupalar, mumluk ve çerçeveyi sarmak için.",
             url: "https://www.flyingtiger.com.tr/products/8li-kirmizi-pelur-kagit-70x50-cm",
             bplan: "IKEA VINTERFINT 3×0.7 m Kağıt (kampanya 59,99 / liste 99,00 TL) — https://www.ikea.com.tr/urun/vinterfint-kirmizi-yesil-3x07-m210-m2-hediye-paketi-kagidi-30603023 veya Flying Tiger 12'li Pelür (155,00 TL) — https://www.flyingtiger.com.tr/products/12li-pelur-kagidi-seti-50-cm-x-70-cm"
           },
@@ -722,7 +731,7 @@
             name: "24 Parça Ahşap Mini Mandal Seti",
             price: 130.00,
             tags: ["Paketleme"],
-            note: "Kese ağızlarını ve not kartlarını tutturmak için.",
+            note: "Kese ağızlarını ve Canson not kartlarını tutturmak için.",
             url: "https://www.flyingtiger.com.tr/products/24-parca-ahsap-mini-mandal-seti",
             bplan: "IKEA SLIBB Yeşil Mandal Seti 8'li (3 paket × 54,99 = 164,97 TL) — https://www.ikea.com.tr/urun/slibb-yesil-mandal-seti-90567748"
           },
@@ -734,32 +743,32 @@
             note: "Paket bağlama ve mandallı sunum için.",
             url: "https://www.flyingtiger.com.tr/products/jut-ip-35-m",
             bplan: "Flying Tiger Kırmızı Saten Kurdele 2 cm × 15 m (90,00 TL) — https://www.flyingtiger.com.tr/products/kirmizi-saten-kurdele-2-cm-x-15-m"
-          },
-          {
-            id: "ft-bookmarks",
-            name: "6'lı Metalik Ayraç Seti (Mağazada Fiziksel Stok Kontrolü)",
-            price: 180.00,
-            tags: ["15. Gün (27 Ara)", "Okuma"],
-            note: "Online stok tükendi göründüğü için rafta yoksa direkt Karaca/Flying Tiger B Planına geç.",
-            url: "https://www.karaca.com/urun/flying-tiger-copenhagen-6-li-metalik-ayrac-seti-7205262",
-            bplan: "Karaca (stokta): Flying Tiger 4'lü Mıknatıslı Kitap Ayracı (90,00 TL) — https://www.karaca.com/urun/flying-tiger-copenhagen-4-lu-miknatisli-kitap-ayraci-seti-90 veya D&R Anchor Metal Ayraç — https://www.dr.com.tr/kitap/anchor-nautical-theme-brushed-metal-kitap-ayraci-14088na/hediyelik-esya/kirtasiye-ofis/urun-kodu=0000000677400"
           }
         ]
       },
       {
         id: "dr",
-        step: 11,
+        step: 10,
         name: "D&R",
         location: "Kitap & Kırtasiye",
         items: [
           {
-            id: "dr-planner",
-            name: "Denden 2027 Yaldız Seri Günlük Spiralli Ajanda Mermer (0002247649001)",
-            price: 599.00,
-            tags: ["19. Gün (31 Ara — Kilit)", "Büyük Poşet"],
-            note: "Krem mermer zemin + altın yaldız detay; sarı altın tektaş paletiyle tam uyumlu.",
-            url: "https://www.dr.com.tr/Kirtasiye/Denden-2027-Yaldiz-Seri-Gunluk-Spiralli-Ajanda-Mermer/urunno=0002247649001",
-            bplan: "Denden 2027 Günlük Ajanda Sert Kapak Yapraklar (549,00 TL) — https://www.dr.com.tr/Kirtasiye/Denden-2027-Gunluk-Ajanda-Sert-Kapak-Yapraklar/Guncel-Urunler/Ajandalar/urunno=0002247648003"
+            id: "dr-lego",
+            name: "LEGO Ayçiçeği (40524 — Barkod: 0002206306001)",
+            price: 651.75,
+            tags: ["16. Gün (28 Ara)", "YENİ", "Büyük Poşet"],
+            note: "Sepette 651,75 TL (mağaza liste: 869,00 TL). Solmayan çiçek; 3. gündeki IKEA VILJESTARK vazoya girer!",
+            url: "https://www.dr.com.tr/search?q=0002206306001",
+            bplan: "D&R Ks Games Puzzle 500 Parça Cats in the Library (sepette 374,25 TL / liste 499,00 TL) — https://www.dr.com.tr/oyuncak-oyun/ks-games-puzzle-500-parca-cats-in-the-library/urunno=0002192538001 veya mağaza rafında LEGO Gül (40460) / Kiraz Çiçekleri (40725)"
+          },
+          {
+            id: "dr-calendar",
+            name: "Keskin 2027-Kare Masa Takvimi - Vahşi Doğa (0002248090001)",
+            price: 189.00,
+            tags: ["19. Gün (31 Ara — Kilit)", "YENİ"],
+            note: "Yeni yıl masası için takvim + Uni-Ball kalem + Koçtaş şerit metre + Zaman Kapsülü Zarfı.",
+            url: "https://www.dr.com.tr/keskin-2027-kare-masa-takvimi-vahsi-doga/p-0002248090001",
+            bplan: "D&R Haytap 2027 Masa Takvimi (250,00 TL) — https://www.dr.com.tr/Kirtasiye/Haytap-2027-Masa-Takvimi/Guncel-Urunler/Takvimler/urunno=0002246447001 veya Denden 2027 Mermer Ajanda (599,00 TL) — https://www.dr.com.tr/Kirtasiye/Denden-2027-Yaldiz-Seri-Gunluk-Spiralli-Ajanda-Mermer/urunno=0002247649001"
           },
           {
             id: "dr-pen",
@@ -771,20 +780,11 @@
             bplan: "Scrikss 88 Krom Lüks Kutuda Dolma Kalem (960,00 TL) — https://www.dr.com.tr/kirtasiye/scrikss-88-krom-luks-kutuda-dolma-kalem/urunno=0000000296923"
           },
           {
-            id: "dr-book",
-            name: "Satranç — Stefan Zweig (İndigo Kitap — Modern Klasikler 21)",
-            price: 70.11,
-            tags: ["15. Gün (27 Ara)", "Okuma"],
-            note: "Online 70,11 TL (mağaza liste fiyatı 90,00 TL). Ayraç ile birlikte paketlenir.",
-            url: "https://www.dr.com.tr/Kitap/Satranc-Modern-Klasikler-21/Stefan-Zweig/Edebiyat/Roman/Dunya-Klasik/urunno=0001693076001",
-            bplan: "Henüz Vakit Varken Gülüm — Nâzım Hikmet (YKY — 90,86 TL) — https://www.dr.com.tr/Kitap/Henuz-Vakit-Varken-Gulum/Nazim-Hikmet/urunno=0000000268343"
-          },
-          {
             id: "dr-canson",
             name: "Canson Resim ve Çizim Blok 120 gr A5 40 Yaprak Üstten Spiralli (1557)",
             price: 329.00,
-            tags: ["Paketleme", "21 Mikro-Not + Gizli Cümle"],
-            note: "Hafif dokulu 40 yaprak; 21 not kartı + gizli cümle ve aktivite kuponları için.",
+            tags: ["Paketleme", "21 Mikro-Not + 10 Kural Kartı"],
+            note: "21 günlük not kartları, Yeni Evimizin 10 Kuralı ve 2 aktivite kuponu için.",
             url: "https://www.dr.com.tr/kirtasiye/canson-resim-ve-cizim-blok-120-gr-a5-40-yaprak-ustten-spiralli-1557/urun-kodu=0001954043001",
             bplan: "Flying Tiger 12 Farklı Desenli Masaüstü Kart Seti (2 paket × 150,00 = 300,00 TL) — https://www.flyingtiger.com.tr/products/12-farkli-desenli-masaustu-kart-seti"
           }
@@ -792,45 +792,54 @@
       },
       {
         id: "kahve-dunyasi",
-        step: 12,
+        step: 11,
         name: "Kahve Dünyası (Son Gurme)",
-        location: "Çarşı / Kafe Alanı (Çikolata erimesin diye sona bırak)",
+        location: "Çarşı / Kafe Alanı (Çikolata erimesin diye sona yakın)",
         items: [
           {
             id: "kd-choco",
             name: "Kahve Dünyası Spesiyal Çikolata Küçük Boy (127g)",
             price: 340.00,
             tags: ["17. Gün (29 Ara)", "Gurme"],
-            note: "Kompakt kutu; 15×22 cm keseye tam sığar. Son kullanım tarihinin Ocak 2027 sonrası olduğuna bak.",
+            note: "Kompakt kutu; 15×22 cm keseye tam sığar. SKT kontrolü yap.",
             url: "https://www.kahvedunyasi.com/spesiyal-cikolata-kucuk-boy-127g",
             bplan: "Kahve Dünyası Antep Fıstıklı Draje 120g (235,00 TL) — https://www.kahvedunyasi.com/antep-fistikli-draje-sutlu-cikolatali-120g veya Roche Fıstıklı Bitter 250g (625,00 TL) — https://www.kahvedunyasi.com/roche-fistikli-bitter-cikolata-250g"
           }
         ]
       },
       {
-        id: "magic-pickup",
-        step: 13,
-        name: "Magic Pictures (Teslim Al)",
-        location: "Forum İstanbul İçi — No: 5/5",
-        items: [
-          {
-            id: "magic-collect",
-            name: "Hazırlanan 5 Polaroid Fotoğraf + 2 QR Kartını Kontrol Et & Öde",
-            price: 0,
-            priceText: "Mağazada ödenecek",
-            tags: ["Gün 2 & 6 & 9 (DIY)", "Teslim"],
-            note: "Telefon kamerasıyla Spotify ve Sesli Mektup QR kodlarını mağazada okutup test et!",
-            url: "https://www.magicpictures.biz/iletisim.php",
-            bplan: "Eksik/hata varsa AVM çıkışı Bayrampaşa Tuna Cad. fotoğrafçıları."
-          }
-        ]
-      },
-      {
         id: "ikea",
-        step: 14,
+        step: 12,
         name: "IKEA (Otopark Çıkışı Son Durak)",
         location: "Zemin & 1. Kat — Tüm poşetlerle son durak",
         items: [
+          {
+            id: "ikea-vase",
+            name: "VILJESTARK Cam Vazo 17 cm (00338577)",
+            price: 59.99,
+            tags: ["3. Gün (15 Ara)", "YENİ", "Kırılacak"],
+            note: "16. gündeki LEGO Ayçiçeği buketini içine koyacağınız minimal şeffaf vazo. Pelürle sar.",
+            url: "https://www.ikea.com.tr/urun/viljestark-cam-vazo-cam-17-cm-00338577",
+            bplan: "IKEA BERÄKNA Cam Vazo 18 cm (20327945) — https://www.ikea.com.tr/urun/20327945 veya IKEA KONSTFULL Cam Vazo 16 cm (10511963) — https://www.ikea.com.tr/urun/10511963"
+          },
+          {
+            id: "ikea-mugs",
+            name: "FÄRGKLAR Cilalı Bej 37 cl Kupa (60479437 — 2 ADET AL)",
+            price: 318.00,
+            tags: ["4. Gün (16 Ara)", "YENİ", "Kırılacak", "Büyük Poşet"],
+            note: "Adet 159,00 TL × 2 = 318,00 TL (İki kişilik seramik kupa seti). Pelürle tek tek sar.",
+            url: "https://www.ikea.com.tr/urun/fargklar-cilali-bej-37-cl-kupa-60479437",
+            bplan: "Tchibo 2 Çift Cidarlı Espresso Bardağı (999,90 TL) — https://www.tchibo.com.tr/products/2-cift-cidarli-espresso-bardagi-p164222"
+          },
+          {
+            id: "ikea-samverka",
+            name: "SAMVERKA Beyaz 8 cm Tealight Mumluk (50388715)",
+            price: 84.99,
+            tags: ["15. Gün (27 Ara)", "Kırılacak"],
+            note: "Flying Tiger 4'lü kokusuz LED tealight ile kullanılacak. Pelürle sar.",
+            url: "https://www.ikea.com.tr/urun/samverka-beyaz-8-cm-tealight-mumluk-50388715",
+            bplan: "IKEA PÄRLBAND Siyah 10 cm Tealight Mumluk (549,00 TL) — https://www.ikea.com.tr/urun/parlband-siyah-10-cm-tealight-mumluk-00464368"
+          },
           {
             id: "ikea-strainer",
             name: "IDEALISK Paslanmaz Çelik 15 cm Çay Süzgeci (46956800)",
@@ -838,14 +847,14 @@
             tags: ["13. Gün (25 Ara)", "Gurme"],
             note: "15×22 cm keseye çapraz sığar; Arifoğlu Kış Çayı ile eşleşir.",
             url: "https://www.ikea.com.tr/urun/idealisk-paslanmaz-celik-15-cm-cay-suzgeci-46956800",
-            bplan: "Karaca Gefu Çay Demleme Süzgeci (759,99 TL) veya çay poşete dönerse Afyon Lokum Atölyesi Narlı Fitil Lokum 250G (462,50 TL) — https://www.lokumatolyesi.com.tr/narli-fitil-lokum-antep-fistikli-findikli-bademli-250g"
+            bplan: "Afyon Lokum Atölyesi Narlı Fitil Lokum 250G (462,50 TL) — https://www.lokumatolyesi.com.tr/narli-fitil-lokum-antep-fistikli-findikli-bademli-250g"
           },
           {
             id: "ikea-frame",
             name: "SILVERHÖJDEN Altın Rengi 13×18 cm Çerçeve (40370400)",
             price: 229.00,
             tags: ["10. Gün (22 Ara)", "Kırılacak", "Büyük Poşet"],
-            note: "İnce altın çerçeve; teklif fotoğrafı / polaroidler için.",
+            note: "İnce altın çerçeve; yeni evin ilk duvar/masa anısı için.",
             url: "https://www.ikea.com.tr/urun/silverhojden-altin-rengi-13x18-cm-renkli-cerceve-40370400",
             bplan: "D&R Instax Mini 12 Albüm Beyaz (599,00 TL sepette / 829,00 TL mağaza liste) — https://www.dr.com.tr/Hobi-Oyuncak/Instax-Mini-12-Album-Beyaz/Fotograf-Makinesi-Aksesuarlari/Instax-Aksesuarlari/urunno=0002078830001"
           },
@@ -854,7 +863,7 @@
             name: "VINTERFINT Kahverengi 30×38 cm Hediye Poşeti (30632252 — 6 ADET AL)",
             price: 179.94,
             tags: ["Paketleme", "6 Büyük Kutu İçin"],
-            note: "Adet 29,99 TL × 6 = 179,94 TL (Yılbaşı/Advent reyonundan).",
+            note: "Adet 29,99 TL × 6 = 179,94 TL (DIY Alçı Evler Seti de bunlardan birine girecek).",
             url: "https://www.ikea.com.tr/urun/vinterfint-kahverengi-30x38-cm-hediye-poseti-30632252",
             bplan: "D&R Gıpta B4 Emas Yılbaşı Çantası (6 adet × 69,90 = 419,40 TL) — https://www.dr.com.tr/kirtasiye/gipta-b4-emas-yilbasi-cantasi/urun-kod/0001939073002"
           },
@@ -863,7 +872,7 @@
             name: "STUK Beyaz-Siyah 34×51×28 cm Hurç / Ana Saklama Kutusu (40621535)",
             price: 579.00,
             tags: ["Paketleme", "48,55 L Ana Taşıyıcı"],
-            note: "28 cm derinliğiyle 6 büyük poşeti + 15 keseyi tek seferde içine alır.",
+            note: "28 cm derinliğiyle büyük poşetleri + keseleri tek seferde içine alır.",
             url: "https://www.ikea.com.tr/urun/stuk-beyaz-siyah-34x51-28-cm-hurc-40621535",
             bplan: "2'li Sert Kapaklı TJENA Seti (628,00 TL): 32×35×32 cm (379,00 TL, https://www.ikea.com.tr/urun/tjena-siyah-beyaz-32x35x32-cm-kapakli-kutu-50601056) + 25×35×20 cm (249,00 TL, https://www.ikea.com.tr/urun/tjena-siyah-beyaz-25x35x20-cm-kapakli-kutu-70601055)"
           }
@@ -871,7 +880,7 @@
       }
     ];
 
-    const STORAGE_KEY = "forum_istanbul_advent_v2_checked";
+    const STORAGE_KEY = "forum_istanbul_advent_v4_checked";
     let currentFilter = "all";
     let checkedMap = {};
 
@@ -980,7 +989,8 @@
           const tagsHtml = (item.tags || [])
             .map((t) => {
               let cls = "tag";
-              if (t.includes("Kırılacak")) cls += " fragile";
+              if (t === "YENİ") cls += " new";
+              else if (t.includes("Kırılacak")) cls += " fragile";
               else if (t.includes("Paketleme") || t.includes("Büyük Poşet") || t.includes("Taşıyıcı")) cls += " pack";
               return `<span class="${cls}">${escapeHtml(t)}</span>`;
             })
